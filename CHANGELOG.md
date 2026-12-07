@@ -271,6 +271,11 @@ All notable changes to homelab-deimos are documented here. The format follows
 
 ### Fixed
 
+- The smoke test's own marker files (and the folders it makes for paths left
+  out of backups) belong to the owner of the folder they are written in, no
+  longer to root, so an app that checks its data folder as it starts
+  (HaspelSync 1.4 refuses to start when its user can't write a file there)
+  isn't stopped by the test's own files.
 - Give the smoke database's temporary data and socket directories to its
   unprivileged user, so PostgreSQL patch updates can initialize their data.
 

@@ -223,9 +223,13 @@ fail() {
 if declare -F smoke_check >/dev/null; then smoke_check; fi
 
 # A marker file in a data mount, written and read in a throwaway container (the service's image may have no shell).
+# Every file or folder the test writes into a data folder is given that folder's owner and group, as a file the app
+# wrote itself would have: an app may refuse to start when its user can't write a file in its data folder (HaspelSync
+# 1.4 does), and the throwaway container writes as root.
 put_marker() {
   docker run --rm --network none --volumes-from "$1" "$busybox" \
-    sh -c 'echo "$2" >"$1/.smoke-marker" && if [ "$2" = changed ]; then touch "$1/.smoke-stray"; fi' \
+    sh -c 'owner=$(stat -c %u:%g "$1") && echo "$2" >"$1/.smoke-marker" && chown "$owner" "$1/.smoke-marker" &&
+      if [ "$2" = changed ]; then touch "$1/.smoke-stray" && chown "$owner" "$1/.smoke-stray"; fi' \
     marker "$2" "$3" </dev/null
 }
 # The owner and mode of a path in container $1, read in a throwaway container (the container may be stopped).
@@ -265,12 +269,17 @@ else
   for target in "${skipped[@]+"${skipped[@]}"}"; do
     IFS=$'\t' read -r service mount <<<"$target"
     docker run --rm --network none --volumes-from "$(compose ps --quiet "$service")" "$busybox" \
-      sh -c 'echo kept >"$1/.smoke-skipped"' mark "$mount" </dev/null
+      sh -c 'echo kept >"$1/.smoke-skipped" && chown "$(stat -c %u:%g "$1")" "$1/.smoke-skipped"' mark "$mount" \
+      </dev/null
   done
   for entry in "${excluded[@]+"${excluded[@]}"}"; do
     IFS=$'\t' read -r service path <<<"$entry"
     docker run --rm --network none --volumes-from "$(compose ps --quiet "$service")" "$busybox" \
-      sh -c 'mkdir -p "$1" && echo kept >"$1/.smoke-excluded"' mark "$path" </dev/null
+      sh -c 'new_dir() {
+          [ -d "$1" ] || { new_dir "$(dirname "$1")" && mkdir "$1" && chown "$(stat -c %u:%g "$(dirname "$1")")" "$1"; }
+        }
+        new_dir "$1" && echo kept >"$1/.smoke-excluded" && chown "$(stat -c %u:%g "$1")" "$1/.smoke-excluded"' \
+      mark "$path" </dev/null
   done
   echo "Backup and restore round trip over ${#targets[@]} data mount(s)"
   for target in "${targets[@]}"; do
@@ -279,7 +288,8 @@ else
   done
   follow_marker() {
     docker run --rm --network none -v "$config_root/$follow_leader/config:/data" "$busybox" \
-      sh -c 'echo "$1" >/data/smoke-follower/.smoke-follow' mark "$1" </dev/null
+      sh -c 'echo "$1" >/data/smoke-follower/.smoke-follow &&
+        chown "$(stat -c %u:%g /data/smoke-follower)" /data/smoke-follower/.smoke-follow' mark "$1" </dev/null
   }
   if [ -n "$follow_leader" ]; then follow_marker backed-up; fi
   "$root/scripts/backup.sh" "$work/backup"
