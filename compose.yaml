@@ -401,7 +401,7 @@ services:
 
   autoheal:
     <<: *hardened
-    image: willfarrell/autoheal:latest@sha256:068de6f13cd02e010ca8f06b0d34ef81db2b4ec392475e16433a9bcde6603884
+    image: willfarrell/autoheal:latest@sha256:1d3946b4d6f2858fb5ff22f0f46f96fa1af42ea826a671a1ea29e23f5ea1aa36
     container_name: autoheal
     restart: unless-stopped
     read_only: true
