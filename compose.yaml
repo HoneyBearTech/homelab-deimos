@@ -182,7 +182,7 @@ services:
     # Recipes, meal plans and shopping lists. Its database is PostgreSQL on another server, never in this stack: the
     # connection URL, with the login's password, is a Docker secret (the secrets at the end). It migrates that database
     # forward on the first start of a new version, so a backup there comes first (docs/upgrading.md).
-    image: ghcr.io/mealie-recipes/mealie:v3.32.0@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0@sha256:43e341f29ce3929e90ba3492e6f72046793bb18833d81138b0b0149903882392
     container_name: mealie
     restart: unless-stopped
     # Its image would start as root, change its own user's ids to PUID/PGID, take ownership of /app and switch to that
@@ -226,7 +226,7 @@ services:
     # gallery-dl for picture posts, fetches the post, OpenAI's API transcribes its audio and writes the recipe, and it
     # posts that to Mealie in this stack. It has no login of its own: keep it on the LAN, behind the reverse proxy's
     # access list. Versions before 1.8.2 let anyone who reached it run commands in it (GHSA-r63c-m6m6-mvh3).
-    image: ghcr.io/gerardpollorebozado/social-to-mealie:v1.8.2@sha256:fc63ef76f0dda92ebd97213c5772fccfacf985e382336eccd5df5cf1af61f5b1
+    image: ghcr.io/gerardpollorebozado/social-to-mealie:v1.8.3@sha256:e39631a560975990829bcf0cee55b35d2bd0863548c9eddea532fd99b659c38b
     container_name: social-to-mealie
     restart: unless-stopped
     # Its image runs it as its own user, so it needs no capability; it writes only its temporary files and Next.js'
@@ -372,7 +372,7 @@ services:
   # Dozzle image, which anyone can use.
   dozzle-agent:
     <<: *hardened
-    image: amir20/dozzle:v11.6.0@sha256:1c9b6b9f6b020482ad79059733b78105dd4e66e349fe451e00e140e20462fc8c
+    image: amir20/dozzle:v11.6.2@sha256:eb26b30adc2284e7b1a0ba2aeda78b1665c5271942c4b00c9d68e5a313ea4ac9
     container_name: dozzle-agent
     restart: unless-stopped
     read_only: true
