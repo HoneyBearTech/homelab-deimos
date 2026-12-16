@@ -9,8 +9,8 @@ automatically instead, where the merge is the upgrade ([Following `main`](#follo
 
 1. Read the release notes (the `CHANGELOG.md` section) for every release between yours and the new one, and
    the services' own release notes, **always for Tdarr** and for any major version bump. Anything under
-   **Upgrading** needs action. Renovate merges its pull requests once every required check passes; read these notes
-   before a major update reaches you, and before pulling `main`.
+   **Upgrading** needs action. Renovate merges its pull requests once every required check passes, except new major
+   versions of the services, which wait for you; read these notes before merging one, and before pulling `main`.
 2. Verify the new release ([verifying-releases.md](verifying-releases.md)).
 3. Let Tdarr's queue drain, or pause it, so no transcode is interrupted halfway.
 
@@ -79,10 +79,10 @@ once every required check passes ([dependencies.md](dependencies.md#tracking-dep
 - The agent only fast-forwards: it refuses a checkout with local changes or a `main` whose history was rewritten.
   If the configuration doesn't resolve or an image can't be pulled, it moves the checkout back, so the server keeps
   running what it ran.
-- **The merge is the upgrade.** Renovate merges an update, majors and image rebuilds included, once the required
-  checks pass, after the 3-day wait, and a merge deploys within minutes. The nightly backup is the way back
-  ([Rolling back](#rolling-back)). Tdarr and qBittorrent are the exceptions: Renovate is switched off for them and
-  they are updated by hand ([dependencies.md](dependencies.md#tracking-dependencies)).
+- **The merge is the upgrade.** Renovate merges an update, image rebuilds included, once the required checks pass,
+  after the 3-day wait, and a merge deploys within minutes. The nightly backup is the way back
+  ([Rolling back](#rolling-back)). New major versions of the services wait for you to merge them. Renovate is switched
+  off for Tdarr and qBittorrent, which are updated by hand ([dependencies.md](dependencies.md#tracking-dependencies)).
 - **Backups and restores never overlap a deploy**: they take the agent's lock first ([Backing up](#backing-up)), so a
   merge that lands during the nightly backup deploys a few minutes after it, not halfway through.
 - **Rolling back** is a revert pull request, deployed the same way. If the service already migrated its data,

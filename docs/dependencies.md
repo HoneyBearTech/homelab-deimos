@@ -40,12 +40,13 @@ Each release will carry a CycloneDX SBOM listing every service's image and diges
 
 ## Tracking dependencies
 
-- **Renovate** ([`renovate.json`](../renovate.json)) checks every Monday before 6am Central for Compose images,
-  root Python requirements and GitHub Actions. Minor and patch updates are grouped into one pull request; major
-  updates remain separate and carry the `major` label. Renovate merges its pull requests itself (below), except
-  for Tdarr and qBittorrent.
-  CodeQL init, analyze and upload-sarif actions are grouped so they move to one shared version. The global label is
-  `dependencies`; vulnerability alert pull requests carry `security`, and OSV vulnerability alerts are enabled.
+- **Renovate** ([`renovate.json`](../renovate.json)) checks all day every Monday (Central time; it runs only every few
+  hours, so a shorter window can pass without a run) for Compose images, root Python requirements and GitHub Actions.
+  Minor and patch updates are grouped into one pull request; major updates remain separate and carry the `major` label.
+  Renovate merges its pull requests itself (below), except for Tdarr, qBittorrent and new major versions of the
+  services. CodeQL init, analyze and upload-sarif actions are grouped so they move to one shared version. The global
+  label is `dependencies`; vulnerability alert pull requests carry `security`, and OSV vulnerability alerts are
+  enabled.
 - **Updates wait 3 days after release** (`minimumReleaseAge`), because a merge deploys. Vulnerability alert updates
   are exempt and open at once. Renovate can only date a release when the registry reports it (Docker Hub, GitHub tags
   and releases do; GHCR and unversioned tags such as `latest` don't), so `minimumReleaseAgeBehaviour` is
@@ -55,8 +56,8 @@ Each release will carry a CycloneDX SBOM listing every service's image and diges
   too: Docker Hub dates a rebuild by the tag's last push, so a tag rebuilt about weekly would never get through
   the Monday-only schedule.
 - **Updates merge automatically**: Renovate squash-merges its pull requests (GitHub's auto-merge) once every
-  required check has passed, majors and image rebuilds included, and a failing update stays open for the
-  maintainer. **Tdarr and qBittorrent are the exceptions** (below).
+  required check has passed, image rebuilds included, and a failing update stays open for the maintainer. **Tdarr,
+  qBittorrent and new major versions of the services are the exceptions** (below).
 - **Runner label major updates need approval on the Dependency Dashboard.** A move such as `ubuntu-24.04` to
   `ubuntu-26.04` can't pass while the pinned actionlint doesn't know the new label, so Renovate lists it on the
   dashboard and opens it only when approved there, once actionlint accepts the label.
@@ -80,9 +81,9 @@ Each release will carry a CycloneDX SBOM listing every service's image and diges
   compatibility evidence.
 - **Mealie's updates migrate a database outside this stack**, on its database server: keep nightly backups there,
   since an automatic merge of one relies on them.
-- **Major updates merge automatically too**, and so reach the server unattended. A major update can migrate
-  persistent data one way, so a revert alone might not undo it ([upgrading.md](upgrading.md)): the nightly backups
-  are the way back.
+- **A new major version of a service waits for the maintainer**: Renovate opens its pull request and never merges it.
+  It can migrate persistent data one way, so a revert alone might not undo it ([upgrading.md](upgrading.md)): read the
+  release notes and take a backup before merging. Majors of the tools, hooks and Actions still merge automatically.
 - Dependabot alerts remain enabled. If Dependabot security-update pull requests remain enabled after this
   version-update migration, they are reviewed and merged by hand; no auto-merge workflow remains.
 - **A merge deploys.** The maintainer's server follows `main` with a pull agent, so a merge can reach the live host

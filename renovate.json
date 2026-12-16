@@ -6,7 +6,7 @@
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "platformAutomerge": true,
-  "schedule": ["before 6am on monday"],
+  "schedule": ["* * * * 1"],
   "timezone": "America/Chicago",
   "labels": ["dependencies"],
   "osvVulnerabilityAlerts": true,
@@ -45,6 +45,16 @@
       "description": "Tdarr (it can rewrite the media library) and qBittorrent (its tag pairs with the VPN image) are updated by hand: Renovate never proposes them, so nothing of theirs merges automatically.",
       "matchPackageNames": ["ghcr.io/haveagitgat/tdarr", "lscr.io/linuxserver/qbittorrent"],
       "enabled": false
+    },
+    {
+      "description": "A new major version of an app image can migrate its data one way, and a merge deploys it: Renovate opens the pull request and the maintainer merges it, after reading the release notes and taking a backup.",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     }
   ],
   "customManagers": [
