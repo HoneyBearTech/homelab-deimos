@@ -104,6 +104,10 @@ All notable changes to homelab-deimos are documented here. The format follows
 
 ### Changed
 
+- Renovate may open its weekly updates during the whole of Monday instead of
+  only before 06:00 America/Chicago, a window its runs could miss. New major
+  versions of the services no longer merge by themselves: Renovate opens the
+  pull request and the maintainer merges it.
 - Update Mealie, the torrent-watch runtime, the log agent, the smoke database
   and Python development dependencies to their current minor or patch versions.
 
