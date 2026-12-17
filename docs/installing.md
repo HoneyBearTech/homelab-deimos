@@ -45,6 +45,40 @@ sudo systemctl daemon-reload
 docker exec tdarr nvidia-smi -L                 # still lists the GPU
 ```
 
+### NVIDIA driver updates
+
+**Reboot straight after every NVIDIA driver update.** Until then the old driver is still loaded, and containers that
+use the GPU can't start: Docker reports `failed to fulfil mount request: open /run/nvidia-persistenced/socket: no such
+file or directory`. Containers already running may carry on, so nothing shows until the next deploy recreates one, and
+then every deploy fails until the reboot.
+
+Ubuntu's unattended-upgrades installs driver updates by default and doesn't reboot. On a GPU host, hold them back and
+leave everything else automatic:
+
+```sh
+sudo tee /etc/apt/apt.conf.d/52unattended-upgrades-nvidia >/dev/null <<'EOF'
+Unattended-Upgrade::Package-Blacklist {
+    "(lib|xserver-xorg-video-)?nvidia-";
+};
+EOF
+sudo unattended-upgrade --dry-run --debug 2>&1 | grep 'Initial blacklist'   # shows the pattern
+```
+
+The driver's security fixes then wait for you too, so check for them regularly (`apt list --upgradable`). To install
+them, let Tdarr's queue drain or pause it, then:
+
+```sh
+sudo apt update && sudo apt upgrade   # installs every other waiting update as well
+sudo reboot
+```
+
+Afterwards, check that the host and Tdarr both have the GPU:
+
+```sh
+nvidia-smi
+docker exec tdarr nvidia-smi -L
+```
+
 ## Where data lives
 
 Every app keeps its data in its own folder under `CONFIG_ROOT`, the one path setting for app data: its settings and

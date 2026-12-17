@@ -59,9 +59,11 @@ where they were to keep seeding.
 
 ## 2. The GPU driver
 
-Install the NVIDIA driver (`sudo ubuntu-drivers install`, then reboot) and check it with `nvidia-smi`. After a
-later driver update, the NVIDIA Container Toolkit's `nvidia-cdi-refresh` (step 3) regenerates the GPU's CDI spec by
-itself.
+Install the NVIDIA driver (`sudo ubuntu-drivers install`, then reboot) and check it with `nvidia-smi`.
+
+Then keep unattended-upgrades from updating the driver: without a reboot straight after, containers that use the GPU
+can't start. Add the setting in [installing.md](installing.md#nvidia-driver-updates), which also has the steps for
+updating the driver by hand.
 
 ## 3. Docker and the NVIDIA Container Toolkit
 

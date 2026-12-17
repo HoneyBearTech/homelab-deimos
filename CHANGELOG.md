@@ -142,6 +142,11 @@ All notable changes to homelab-deimos are documented here. The format follows
   container-toolkit issue #48). The docs give a check
   (`sudo systemctl daemon-reload`, then `docker exec tdarr nvidia-smi -L`). The
   compose files are unchanged apart from a comment.
+- Docs: hold NVIDIA driver updates back from unattended-upgrades on a GPU host,
+  and install them by hand with a reboot straight after
+  ([docs/installing.md](docs/installing.md#nvidia-driver-updates)). Without the
+  reboot, containers that use the GPU can't start, and every deploy that
+  recreates one fails.
 - Each app's data moves to one folder per app under the new required setting
   `CONFIG_ROOT`: its settings and database in `CONFIG_ROOT/<app>/config`, any
   other folder it needs beside that (`CONFIG_ROOT/tdarr/server`, `tdarr/logs`,
