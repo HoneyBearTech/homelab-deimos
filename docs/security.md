@@ -126,7 +126,8 @@ root inside their containers with no added capabilities; that root can only reac
 - **The age private key.** With `BACKUP_AGE_RECIPIENT` set, whoever has it can read every backup copied off the
   host; whoever loses it can read none. Keeping it is the operator's job.
 - **The GPU driver and runtime.** The NVIDIA driver and Container Toolkit on the host are trusted and kept up to
-  date by the operator.
+  date by the operator. Driver updates are held back from unattended-upgrades, as each needs a reboot, so its security
+  fixes wait for the operator ([installing.md](installing.md#nvidia-driver-updates)).
 - **The host.** Anyone with root, `docker` group membership or write access to `.env` or the services' data
   controls the stack; those are trusted.
 - **Upstream images' internals.** Some images run as root inside the container; that is the image's design and
