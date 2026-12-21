@@ -2,6 +2,22 @@
 
 Decisions made while maintaining homelab-deimos, with the reason and the alternatives turned down.
 
+## 2026-12-21: hand grep its input directly instead of through a pipe
+
+Job `shellcheck-grep-pipes` ([#126](https://github.com/HoneyBearTech/homelab-deimos/pull/126)).
+
+**Decision.** In `scripts/restore.sh` and `scripts/smoke-test.sh`, every `command | grep -q ...` that shellcheck 0.12 flags
+(SC2337) becomes `grep -q ... < <(command)`, or `grep -q ... <<< "$variable"` for text already in a variable. Each check
+keeps its flags, pattern and logic.
+
+**Why.** Renovate's #125 moves shellcheck from 0.11 to 0.12, which flags these 2 lines, so CI failed. The warning is a real,
+if rare, bug: `grep -q` stops reading at its first match, the command before it can then fail, and under `set -o pipefail`
+the whole check reads as "not found". Side-by-side tests show the old and new forms agree for a match, no match, empty
+output and a failing command, and differ only when the command prints a match and then fails, or prints a lot after it,
+where the new form gives the right answer.
+
+**Not done.** Switching SC2337 off (it flags a real bug); holding shellcheck at 0.11 (blocks the rest of #125).
+
 ## 2026-12-16: Renovate gets all of Monday, and app majors wait
 
 Job `renovate-all-monday`.

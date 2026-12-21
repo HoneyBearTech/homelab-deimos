@@ -451,7 +451,7 @@ if $has_autoheal; then
   done
   [ "$(docker inspect --format '{{.State.StartedAt}}' "$test_id")" != "$started" ] ||
     fail "autoheal didn't restart the unhealthy container within 2 minutes"
-  compose logs --no-color autoheal | grep -q "found to be unhealthy" || fail "autoheal didn't log the restart"
+  grep -q "found to be unhealthy" < <(compose logs --no-color autoheal) || fail "autoheal didn't log the restart"
   compose up --detach --wait --wait-timeout 60 autoheal-test
   echo "autoheal restarted the unhealthy container through socket-proxy, and it's healthy again"
 fi
