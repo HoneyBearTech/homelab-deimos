@@ -92,7 +92,7 @@ current() {
 target() {
   local id source keep
   id=$(docker compose ps --all --quiet "$1")
-  if skipped_mounts "$id" | grep -qxF -- "$2"; then
+  if grep -qxF -- "$2" < <(skipped_mounts "$id"); then
     fail "$1 excludes $2 from backups ($skip_label); refusing to write it"
   fi
   check_excludes "$id" || exit 1
