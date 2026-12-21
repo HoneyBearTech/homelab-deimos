@@ -325,7 +325,7 @@ services:
     # Adds new torrents from a model index to qBittorrent, within the limits below (docs/installing.md#torrent-watch).
     # With no watch terms it does nothing. It is this repository's own script, on the standard library alone, run in
     # Python's image rather than built into one (the policy refuses building images).
-    image: python:3.15.2-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+    image: python:3.15.3-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1
     container_name: torrent-watch
     restart: unless-stopped
     # It runs as PUID:PGID, which own its folder and the torrents' folder, so it needs no capability. It writes its
@@ -372,7 +372,7 @@ services:
   # Dozzle image, which anyone can use.
   dozzle-agent:
     <<: *hardened
-    image: amir20/dozzle:v11.6.2@sha256:eb26b30adc2284e7b1a0ba2aeda78b1665c5271942c4b00c9d68e5a313ea4ac9
+    image: amir20/dozzle:v11.6.3@sha256:c72706ef053551396484a067536a9784a1815e80f061c7e57aecdb366932a712
     container_name: dozzle-agent
     restart: unless-stopped
     read_only: true
@@ -439,7 +439,7 @@ services:
   # starting or deleting containers, exec, images, volumes and every other POST are refused.
   socket-proxy:
     <<: *hardened
-    image: lscr.io/linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2
+    image: lscr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
     container_name: socket-proxy
     restart: unless-stopped
     read_only: true
