@@ -108,7 +108,7 @@ mealie_service=mealie
 mealie_db=mealie-test-db
 
 # The PostgreSQL the database server runs, pinned like busybox in lib.sh (bumped by hand, docs/dependencies.md).
-mealie_db_image=postgres:18.7-trixie@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
+mealie_db_image=postgres:19.0-trixie@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
 
 mealie_prepare() {
   local password
