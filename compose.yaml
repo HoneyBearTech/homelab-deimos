@@ -142,7 +142,7 @@ services:
     # HaspelSync: Bambu Lab AMS to Spoolman sync (formerly bambulab-ams-spoolman-filamentstatus). The printers'
     # serial numbers, addresses and access codes live in /app/printers/printers.json, in plain text, next to the
     # settings saved in its web UI (settings.json): never in this repository, and backups of it are secret.
-    image: ghcr.io/rdiger-36/haspelsync:1.4.2@sha256:ac30d26d6ef67cc8e8cce0abb569432fbddbc4ab43da824556296931a30b0d6f
+    image: ghcr.io/rdiger-36/haspelsync:1.4.3@sha256:4f3b605aac6daff3577b1bf7e013f3d512d937afa11de9743149b1e1d8d03f01
     container_name: haspelsync
     restart: unless-stopped
     # Its image would run it as root; it runs as PUID:PGID instead, which own its printers and logs directories, so
@@ -372,7 +372,7 @@ services:
   # Dozzle image, which anyone can use.
   dozzle-agent:
     <<: *hardened
-    image: amir20/dozzle:v11.6.3@sha256:c72706ef053551396484a067536a9784a1815e80f061c7e57aecdb366932a712
+    image: amir20/dozzle:v11.6.7@sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9
     container_name: dozzle-agent
     restart: unless-stopped
     read_only: true
@@ -439,7 +439,7 @@ services:
   # starting or deleting containers, exec, images, volumes and every other POST are refused.
   socket-proxy:
     <<: *hardened
-    image: lscr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
+    image: lscr.io/linuxserver/socket-proxy:3.4.11@sha256:82cd81286ce9b7378d33ed21163fab119dbd36682d165a9e6eff4355ab5fde59
     container_name: socket-proxy
     restart: unless-stopped
     read_only: true
